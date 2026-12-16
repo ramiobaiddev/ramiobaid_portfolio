@@ -103,7 +103,12 @@ void main() {
           href: 'https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap',
         ),
         link(rel: 'stylesheet', href: '/styles/bundle.css'),
+        link(rel: 'stylesheet', href: '/styles/motion.css'),
         // Motion & Interaction Scripts
+        script(
+          src: '/motion_core.js',
+          defer: true,
+        ),
         script(
           src: '/hero_particles.js',
           defer: true,
@@ -118,6 +123,10 @@ void main() {
         ),
         script(
           src: '/case_study_motion.js',
+          defer: true,
+        ),
+        script(
+          src: '/tactile_interactions.js',
           defer: true,
         ),
       ],

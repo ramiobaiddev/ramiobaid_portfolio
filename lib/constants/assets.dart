@@ -29,7 +29,7 @@ class AppAssets {
 
   // Portfolio & Showcase Images
   static const String portrait = '/assets/general/hero_section_image.avif';
-  static const String aboutSectionImage = 'assets/general/about_image.avif';
+  static const String aboutSectionImage = 'assets/general/avatar_new.jpg';
   static const String ogPreview = 'assets/general/og_preview.png';
   static const String movifyIcon = 'assets/icons/movify_icon.avif';
   static const String movifyProjectCardDesktopMockups = 'assets/movify/movify-desktop-mockup-card.avif';
@@ -50,7 +50,7 @@ class AppAssets {
   static const String movifyWfSeason = 'assets/movify/wireframes/season-view-wireframes.avif';
 
   // Movify Screenshots
-  static const String movifyScreenHome = 'assets/movify/screenshots/home_view.avif';
+  static const String movifyScreenHome = 'assets/movify/screenshots/home.avif';
   static const String movifyScreenDiscover = 'assets/movify/screenshots/discover_view.avif';
   static const String movifyScreenDetails = 'assets/movify/screenshots/details_view.avif';
   static const String movifyScreenCollection = 'assets/movify/screenshots/collection_view.avif';

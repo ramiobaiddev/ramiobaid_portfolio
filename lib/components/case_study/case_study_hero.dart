@@ -12,6 +12,8 @@ class CaseStudyHero extends StatelessComponent {
 
   @override
   Component build(BuildContext context) {
+    final slug = data.title.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), '-');
+
     return section(classes: 'cs-hero', [
       // 1. Integrated Header at top of blue hero
       const Header(),
@@ -22,9 +24,13 @@ class CaseStudyHero extends StatelessComponent {
           // Left: Info, Tech Stack & CTAs
           div(classes: 'cs-hero__info', [
             // App Title (MOVIFY)
-            h1(classes: 'text-bold-title cs-hero__title', [
-              Component.text(data.title),
-            ]),
+            h1(
+              classes: 'text-bold-title cs-hero__title',
+              styles: Styles(raw: {'view-transition-name': 'project-title-$slug'}),
+              [
+                Component.text(data.title),
+              ],
+            ),
 
             // Subtitle Heading (A place to discover movies & TV.)
             h2(classes: 'text-h3 cs-hero__tagline-heading', [
@@ -76,6 +82,7 @@ class CaseStudyHero extends StatelessComponent {
               classes: 'cs-hero__mockup-img',
               src: data.mockupImage,
               alt: '${data.title} Mockups',
+              styles: Styles(raw: {'view-transition-name': 'project-mockup-$slug'}),
               attributes: {
                 'fetchpriority': 'high',
                 'loading': 'eager',

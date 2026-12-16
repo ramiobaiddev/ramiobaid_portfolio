@@ -3,7 +3,13 @@
  * Calculates scroll progress using requestAnimationFrame for 120fps smoothness.
  */
 (() => {
-  const initProgressBar = () => {
+  let controller = null;
+  let rafId = null;
+
+  const init = () => {
+    destroy();
+    controller = new AbortController();
+
     let bar = document.getElementById('scroll-progress-bar');
     if (!bar) {
       bar = document.createElement('div');
@@ -16,34 +22,42 @@
     const updateProgress = () => {
       const scrollTop = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
 
-      if (docHeight > 0) {
-        const progress = Math.min(1, Math.max(0, scrollTop / docHeight));
-        bar.style.transform = `scaleX(${progress})`;
-      }
-
+      bar.style.transform = `scaleX(${progress})`;
       ticking = false;
+      rafId = null;
     };
 
-    window.addEventListener(
-      'scroll',
-      () => {
-        if (!ticking) {
-          requestAnimationFrame(updateProgress);
-          ticking = true;
-        }
-      },
-      { passive: true }
-    );
+    const scheduleUpdate = () => {
+      if (!ticking) {
+        ticking = true;
+        rafId = requestAnimationFrame(updateProgress);
+      }
+    };
 
-    // Initial calculation
+    window.addEventListener('scroll', scheduleUpdate, { passive: true, signal: controller.signal });
+    window.addEventListener('resize', scheduleUpdate, { passive: true, signal: controller.signal });
+
     updateProgress();
   };
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initProgressBar);
+  const destroy = () => {
+    if (controller) {
+      controller.abort();
+      controller = null;
+    }
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  };
+
+  if (window.PortfolioMotion) {
+    window.PortfolioMotion.register('progressBar', { init, destroy });
+  } else if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init, { once: true });
   } else {
-    initProgressBar();
+    init();
   }
 })();
-

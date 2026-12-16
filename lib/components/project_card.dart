@@ -15,6 +15,8 @@ class ProjectCard extends StatelessComponent {
 
   @override
   Component build(BuildContext context) {
+    final slug = project.title.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), '-');
+
     return article(
       classes: 'project-card',
       styles: Styles(
@@ -34,9 +36,13 @@ class ProjectCard extends StatelessComponent {
                 alt: '${project.title} App Icon',
               ),
             ]),
-            h3(classes: 'text-h2 project-card__title', [
-              Component.text(project.title),
-            ]),
+            h3(
+              classes: 'text-h2 project-card__title',
+              styles: Styles(raw: {'view-transition-name': 'project-title-$slug'}),
+              [
+                Component.text(project.title),
+              ],
+            ),
           ]),
 
           // Description
@@ -109,6 +115,7 @@ class ProjectCard extends StatelessComponent {
                 classes: 'project-card__mockup',
                 src: project.desktopMockup,
                 alt: '${project.title} Mockups',
+                styles: Styles(raw: {'view-transition-name': 'project-mockup-$slug'}),
                 attributes: {
                   'loading': 'lazy',
                   'decoding': 'async',

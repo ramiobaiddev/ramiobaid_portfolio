@@ -1,53 +1,100 @@
 /**
  * Scroll Reveal Engine
  * Uses the browser's native IntersectionObserver for buttery smooth 60-120fps performance.
- * Eliminates nested transform collisions and heavy GPU filter re-rasterization.
+ * Supports both section-level reveals and staggered child choreography.
  */
 (() => {
-  const initScrollReveal = () => {
-    // Reveal targets: sections and cards (no nested double-transforms)
+  let observer = null;
+
+  const STAGGER_GROUPS = [
+    '.cs-vision__card',
+    '.cs-challenge-card',
+    '.cs-gallery-item',
+    '.cs-wireframe-item',
+  ];
+
+  const applyStaggerIndices = () => {
+    STAGGER_GROUPS.forEach((selector) => {
+      const items = document.querySelectorAll(selector);
+      if (!items.length) return;
+
+      const parentCounters = new WeakMap();
+      items.forEach((el) => {
+        const parent = el.parentElement || document.body;
+        const idx = parentCounters.get(parent) || 0;
+        parentCounters.set(parent, idx + 1);
+        el.style.setProperty('--pm-stagger', String(idx));
+        el.classList.add('pm-reveal');
+      });
+    });
+  };
+
+  const init = ({ isReducedMotion = false } = {}) => {
+    destroy();
+
+    applyStaggerIndices();
+
     const targets = [
       '.about-me',
       '.projects-heading',
       '.projects-eyebrow',
       '.project-card',
-      '.lets-ship-it'
+      '.lets-ship-it',
+      '.pm-reveal',
     ];
 
     const elementsToReveal = document.querySelectorAll(targets.join(', '));
     if (!elementsToReveal.length) return;
 
     elementsToReveal.forEach((el) => {
-      // Add standard reveal class only to headings/eyebrows;
-      // .about-me, .project-card, and .lets-ship-it have dedicated section rules
       if (el.classList.contains('projects-heading') || el.classList.contains('projects-eyebrow')) {
         el.classList.add('reveal');
       }
+      if (isReducedMotion) {
+        el.classList.add('is-revealed');
+      }
     });
 
-    const observerOptions = {
-      root: null,
-      rootMargin: '0px 0px -8% 0px',
-      threshold: 0.1
-    };
+    if (isReducedMotion || !('IntersectionObserver' in window)) {
+      elementsToReveal.forEach((el) => el.classList.add('is-revealed'));
+      return;
+    }
 
-    const observer = new IntersectionObserver((entries, obs) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-revealed');
-          // Once revealed, unobserve to free up observer memory
-          obs.unobserve(entry.target);
-        }
-      });
-    }, observerOptions);
+    observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        root: null,
+        rootMargin: '0px 0px -8% 0px',
+        threshold: 0.1,
+      }
+    );
 
-    elementsToReveal.forEach((el) => observer.observe(el));
+    elementsToReveal.forEach((el) => {
+      if (!el.classList.contains('is-revealed')) {
+        observer.observe(el);
+      }
+    });
   };
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initScrollReveal);
+  const destroy = () => {
+    if (observer) {
+      observer.disconnect();
+      observer = null;
+    }
+  };
+
+  if (window.PortfolioMotion) {
+    window.PortfolioMotion.register('scrollReveal', { init, destroy });
+  } else if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => init(), { once: true });
   } else {
-    initScrollReveal();
+    init();
   }
 })();
-

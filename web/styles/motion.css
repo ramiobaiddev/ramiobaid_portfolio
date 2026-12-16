@@ -1,0 +1,558 @@
+/* ==========================================================================
+   Portfolio Motion & Interaction Stylesheet
+   Clean, modular styles for View Transitions, Tactile Interactions,
+   Lightbox, Scroll Choreography, and Micro-Interactions.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Phase 2: Page & Shared-Element View Transitions
+   -------------------------------------------------------------------------- */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+::view-transition-old(root) {
+  animation: pm-page-out 0.28s cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+::view-transition-new(root) {
+  animation: pm-page-in 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes pm-page-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes pm-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  ::view-transition-group(*),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Phase 3: Tactile 3D Tilt & Screen Lightbox
+   -------------------------------------------------------------------------- */
+.pm-tilt {
+  --pm-rx: 0deg;
+  --pm-ry: 0deg;
+  --pm-gx: 50%;
+  --pm-gy: 50%;
+  transform: perspective(1100px) rotateX(var(--pm-rx)) rotateY(var(--pm-ry));
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.project-card.pm-tilt::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(420px circle at var(--pm-gx) var(--pm-gy),
+      rgba(255, 255, 255, 0.14),
+      transparent 60%);
+  transition: opacity 0.3s ease;
+}
+
+.project-card.pm-tilt:hover::after {
+  opacity: 1;
+}
+
+.pm-inspectable {
+  cursor: zoom-in;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+}
+
+.pm-inspectable:hover {
+  transform: scale(1.03) translateY(-4px);
+}
+
+.pm-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(5, 10, 24, 0.88);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.pm-lightbox.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.pm-lightbox__stage {
+  margin: 0;
+  max-width: min(90vw, 480px);
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  transform: scale(0.95);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pm-lightbox.is-open .pm-lightbox__stage {
+  transform: scale(1);
+}
+
+.pm-lightbox__img {
+  max-width: 100%;
+  max-height: 76vh;
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  object-fit: contain;
+}
+
+.pm-lightbox__caption {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.pm-lightbox__close,
+.pm-lightbox__nav {
+  position: absolute;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.pm-lightbox__close:hover,
+.pm-lightbox__nav:hover {
+  background: rgba(255, 255, 255, 0.22);
+  transform: scale(1.06);
+}
+
+.pm-lightbox__close {
+  top: 20px;
+  right: 20px;
+  width: 42px;
+  height: 42px;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.pm-lightbox__nav {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  font-size: 1.75rem;
+}
+
+.pm-lightbox__nav:hover {
+  transform: translateY(-50%) scale(1.06);
+}
+
+.pm-lightbox__nav--prev {
+  left: 20px;
+}
+
+.pm-lightbox__nav--next {
+  right: 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .pm-tilt,
+  .pm-inspectable,
+  .pm-lightbox,
+  .pm-lightbox__stage {
+    transition: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Phase 4: Staggered Scroll Choreography
+   -------------------------------------------------------------------------- */
+.pm-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: min(calc(var(--pm-stagger, 0) * 65ms), 390ms);
+}
+
+.pm-reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pm-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Phase 5: Control & Navigation Micro-Interactions
+   -------------------------------------------------------------------------- */
+.button {
+  transition:
+    transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.25s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button:active {
+  transform: scale(0.97);
+  transition-duration: 0.1s;
+}
+
+.button span img {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.button:hover span:last-child img {
+  transform: translateX(3px);
+}
+
+.button:hover span:first-child img {
+  transform: translateX(-3px);
+}
+
+.button[download]:hover span img {
+  transform: translateY(3px);
+}
+
+.button--morph {
+  position: relative;
+  isolation: isolate;
+  justify-content: center;
+  overflow: hidden;
+  white-space: nowrap;
+  transition:
+    transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.button--morph > * {
+  position: relative;
+  z-index: 1;
+}
+
+.button--morph::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: rgba(1, 86, 255, 0.14);
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.button--morph.is-morphing::before {
+  opacity: 1;
+  animation: pm-progress-sweep 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.button--morph.is-complete {
+  background-color: #10b981;
+  border-color: #10b981;
+  color: #ffffff;
+}
+
+@keyframes pm-progress-sweep {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.pm-dl-spinner {
+  animation: pm-spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+.pm-dl-check path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: pm-check-draw 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards;
+}
+
+@keyframes pm-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pm-check-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.main-nav a {
+  position: relative;
+}
+
+.main-nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.main-nav a:hover::after,
+.main-nav a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.footer-nav a,
+.footer-logo {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+}
+
+.footer-nav a:hover {
+  transform: translateX(4px);
+}
+
+.footer-logo:hover {
+  transform: scale(1.06);
+}
+
+/* --------------------------------------------------------------------------
+   Phase 6: Additional Morph Motion (Plane, Mobile Menu, Halo, Tech Pills)
+   -------------------------------------------------------------------------- */
+.lets-ship-it.is-revealed .lsi-plane {
+  cursor: pointer;
+  animation: pm-plane-float 5.5s ease-in-out 1.4s infinite;
+}
+
+/* Anticipation pull-back when hovering the plane itself */
+.lets-ship-it.is-revealed .lsi-plane:hover {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform: translate(-8px, 6px) rotate(5deg) scale(0.97);
+}
+
+.lets-ship-it.is-revealed .lsi-contact-container:has(.button:hover) .lsi-plane {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform: translate(6px, -6px) rotate(-4deg);
+}
+
+.lets-ship-it.is-revealed .lsi-plane.is-launching {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate(32px, -28px) rotate(-12deg) scale(1.08);
+}
+
+@keyframes pm-plane-float {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  25% {
+    translate: 5px -8px;
+    rotate: -2deg;
+  }
+  50% {
+    translate: 10px -4px;
+    rotate: 1.5deg;
+  }
+  75% {
+    translate: 3px -10px;
+    rotate: -1deg;
+  }
+}
+
+/* Mobile menu icon cross-morph & drawer reveal */
+.mobile-menu summary .menu-icon {
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+}
+
+.mobile-menu[open] summary .menu-icon--burger {
+  transform: rotate(90deg) scale(0.6);
+  opacity: 0;
+}
+
+.mobile-menu[open] summary .menu-icon--close {
+  animation: pm-menu-icon-in 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.mobile-menu[open] .mobile-nav {
+  transform-origin: top right;
+  animation: pm-drawer-morph 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.mobile-menu[open] .mobile-backdrop {
+  transition: opacity 0.24s ease;
+}
+
+/* Closing morph state before [open] is removed */
+.mobile-menu[open].is-closing summary .menu-icon--burger {
+  transform: rotate(0deg) scale(1);
+  opacity: 1;
+}
+
+.mobile-menu[open].is-closing summary .menu-icon--close {
+  animation: pm-menu-icon-out 0.24s cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+.mobile-menu[open].is-closing .mobile-nav {
+  animation: pm-drawer-morph-out 0.24s cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+.mobile-menu[open].is-closing .mobile-backdrop {
+  opacity: 0;
+}
+
+@keyframes pm-menu-icon-in {
+  from {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes pm-menu-icon-out {
+  from {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.6);
+  }
+}
+
+@keyframes pm-drawer-morph {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes pm-drawer-morph-out {
+  from {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.92) translateY(-8px);
+  }
+}
+
+/* About Me Halo organic blob morph */
+.about-me__halo {
+  animation: pm-halo-morph 9s ease-in-out infinite alternate;
+}
+
+@keyframes pm-halo-morph {
+  0% {
+    border-radius: 56% 44% 52% 48% / 48% 58% 42% 52%;
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    border-radius: 44% 56% 46% 54% / 56% 44% 56% 44%;
+    transform: scale(1.04) rotate(6deg);
+  }
+  100% {
+    border-radius: 52% 48% 58% 42% / 44% 52% 48% 56%;
+    transform: scale(1.01) rotate(-4deg);
+  }
+}
+
+/* Tech stack icon spring pop */
+.project-tech-icon,
+.cs-hero__tech-icon {
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.project-tech-icon:hover,
+.cs-hero__tech-icon:hover {
+  transform: scale(1.16) translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .button,
+  .button span img,
+  .button--morph,
+  .pm-dl-spinner,
+  .pm-dl-check path,
+  .main-nav a::after,
+  .footer-nav a,
+  .footer-logo,
+  .lsi-plane,
+  .mobile-menu summary .menu-icon,
+  .mobile-menu[open] .mobile-nav,
+  .about-me__halo,
+  .project-tech-icon,
+  .cs-hero__tech-icon {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}

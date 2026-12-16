@@ -7,18 +7,22 @@
  * - Elastic Mouse Ripple Force
  * - Organic Breathing nodes
  * - Automatic Retina display HiDPI scaling
+ * - Clean init/destroy lifecycle for SPA route transitions
  */
 (() => {
-  const initParticles = () => {
-    // Respect accessibility motion preferences
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return;
-    }
+  let controller = null;
+  let resizeObserver = null;
+  let heroObserver = null;
+  let animId = null;
+  let idleId = null;
 
-    const isMobile = window.innerWidth < 768 || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
-
+  const startParticles = () => {
     const hero = document.querySelector('.hero');
     if (!hero) return;
+
+    const isMobile =
+      window.innerWidth < 768 ||
+      Boolean(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
 
     let canvas = document.getElementById('hero-particles-canvas');
     if (!canvas) {
@@ -35,8 +39,9 @@
     }
 
     const ctx = canvas.getContext('2d');
-    let dpr = isMobile ? Math.min(window.devicePixelRatio || 1, 1.5) : Math.min(window.devicePixelRatio || 1, 2);
+    if (!ctx) return;
 
+    let dpr = isMobile ? Math.min(window.devicePixelRatio || 1, 1.5) : Math.min(window.devicePixelRatio || 1, 2);
     let width = hero.offsetWidth;
     let height = hero.offsetHeight;
 
@@ -45,28 +50,35 @@
       y: -1000,
       targetX: -1000,
       targetY: -1000,
-      radius: 170
+      radius: 170,
     };
 
     if (!isMobile) {
-      hero.addEventListener('mousemove', (e) => {
-        const rect = hero.getBoundingClientRect();
-        mouse.targetX = e.clientX - rect.left;
-        mouse.targetY = e.clientY - rect.top;
-      }, { passive: true });
+      hero.addEventListener(
+        'mousemove',
+        (e) => {
+          const rect = hero.getBoundingClientRect();
+          mouse.targetX = e.clientX - rect.left;
+          mouse.targetY = e.clientY - rect.top;
+        },
+        { passive: true, signal: controller.signal }
+      );
 
-      hero.addEventListener('mouseleave', () => {
-        mouse.targetX = -1000;
-        mouse.targetY = -1000;
-      });
+      hero.addEventListener(
+        'mouseleave',
+        () => {
+          mouse.targetX = -1000;
+          mouse.targetY = -1000;
+        },
+        { signal: controller.signal }
+      );
     }
 
-    // Brand Palette: Royal Blue and Warm Amber
     const palette = [
       { fill: 'rgba(1, 86, 255, 0.75)', glow: 'rgba(1, 86, 255, 0.65)' },
       { fill: 'rgba(52, 120, 255, 0.70)', glow: 'rgba(52, 120, 255, 0.55)' },
       { fill: 'rgba(255, 170, 1, 0.85)', glow: 'rgba(255, 170, 1, 0.75)' },
-      { fill: 'rgba(103, 154, 255, 0.65)', glow: 'rgba(103, 154, 255, 0.45)' }
+      { fill: 'rgba(103, 154, 255, 0.65)', glow: 'rgba(103, 154, 255, 0.45)' },
     ];
 
     class Particle {
@@ -75,12 +87,9 @@
       }
 
       reset(initial = false) {
-        this.x = initial ? Math.random() * width : (Math.random() > 0.5 ? 0 : width);
+        this.x = initial ? Math.random() * width : Math.random() > 0.5 ? 0 : width;
         this.y = Math.random() * height;
-
-        // Depth-of-Field (Z-axis): 0.4 (far away) to 1.0 (close up)
         this.z = Math.random() * 0.6 + 0.4;
-
         this.baseRadius = (Math.random() * 2 + 1.2) * this.z;
         this.pulseSpeed = Math.random() * 0.03 + 0.015;
         this.pulseOffset = Math.random() * Math.PI * 2;
@@ -89,7 +98,6 @@
         const angle = Math.random() * Math.PI * 2;
         this.vx = Math.cos(angle) * speed;
         this.vy = Math.sin(angle) * speed;
-
         this.colorData = palette[Math.floor(Math.random() * palette.length)];
       }
 
@@ -97,13 +105,11 @@
         this.x += this.vx;
         this.y += this.vy;
 
-        // Wrap around current boundaries smoothly
         if (this.x < -20) this.x = width + 20;
         if (this.x > width + 20) this.x = -20;
         if (this.y < -20) this.y = height + 20;
         if (this.y > height + 20) this.y = -20;
 
-        // Elastic Mouse Ripple Wave Force (only on mouse devices)
         if (!isMobile && mouse.x > 0 && mouse.y > 0) {
           const dx = mouse.x - this.x;
           const dy = mouse.y - this.y;
@@ -117,12 +123,10 @@
           }
         }
 
-        // Organic Breathing size
         this.currentRadius = this.baseRadius + Math.sin(time * this.pulseSpeed + this.pulseOffset) * 0.45;
       }
 
       draw() {
-        // High-performance dual-layer halo without CPU shadowBlur
         ctx.beginPath();
         ctx.arc(this.x, this.y, Math.max(1.2, this.currentRadius * 1.7), 0, Math.PI * 2);
         ctx.fillStyle = this.colorData.glow;
@@ -135,14 +139,12 @@
       }
     }
 
-    let particles = [];
+    const particles = [];
 
     const syncParticles = (oldW, oldH) => {
-      // Mobile-optimized particle density: keeps frame rates locked at 60-120fps
-      const isMobile = width < 768;
-      const targetCount = isMobile ? 14 : Math.floor(Math.min(width, 1400) / 19);
+      const mobileViewport = width < 768;
+      const targetCount = mobileViewport ? 14 : Math.floor(Math.min(width, 1400) / 19);
 
-      // If dimensions changed, redistribute particles proportionally across new canvas area
       if (oldW > 0 && oldH > 0 && (oldW !== width || oldH !== height)) {
         const scaleX = width / oldW;
         const scaleY = height / oldH;
@@ -152,7 +154,6 @@
         });
       }
 
-      // Add or trim particles to match current screen size
       while (particles.length < targetCount) {
         particles.push(new Particle());
       }
@@ -173,7 +174,6 @@
       canvas.width = width * dpr;
       canvas.height = height * dpr;
 
-      // Reset transform before re-scaling for HiDPI
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.scale(dpr, dpr);
 
@@ -182,20 +182,18 @@
 
     resize();
 
-    // Use ResizeObserver for instant, accurate element dimension updates
     if (window.ResizeObserver) {
-      const ro = new ResizeObserver(() => resize());
-      ro.observe(hero);
+      resizeObserver = new ResizeObserver(() => resize());
+      resizeObserver.observe(hero);
     } else {
-      window.addEventListener('resize', resize);
+      window.addEventListener('resize', resize, { signal: controller.signal });
     }
 
     let time = 0;
     let isVisible = true;
-    let animId = null;
 
     const animate = () => {
-      if (!isVisible) {
+      if (!isVisible || !document.body.contains(canvas)) {
         animId = null;
         return;
       }
@@ -203,11 +201,9 @@
       time += 1;
       ctx.clearRect(0, 0, width, height);
 
-      // Smooth mouse damping
       mouse.x += (mouse.targetX - mouse.x) * 0.12;
       mouse.y += (mouse.targetY - mouse.y) * 0.12;
 
-      // 1. Constellation Connection Lines
       const maxDistance = 135;
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
@@ -232,7 +228,6 @@
         }
       }
 
-      // 2. Glowing Laser Connections to Cursor (desktop only)
       if (!isMobile && mouse.x > 0 && mouse.y > 0) {
         for (let i = 0; i < particles.length; i++) {
           const p = particles[i];
@@ -252,7 +247,6 @@
         }
       }
 
-      // 3. Render all particles
       for (let i = 0; i < particles.length; i++) {
         particles[i].update(time);
         particles[i].draw();
@@ -261,33 +255,76 @@
       animId = requestAnimationFrame(animate);
     };
 
-    // Auto-pause particle animation when Hero section is scrolled out of viewport
     if ('IntersectionObserver' in window) {
-      const heroObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          isVisible = entry.isIntersecting;
-          if (isVisible && !animId) {
-            animId = requestAnimationFrame(animate);
-          }
-        });
-      }, { threshold: 0.05 });
+      heroObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            isVisible = entry.isIntersecting;
+            if (isVisible && !animId) {
+              animId = requestAnimationFrame(animate);
+            }
+          });
+        },
+        { threshold: 0.05 }
+      );
       heroObserver.observe(hero);
     } else {
       animate();
     }
   };
 
-    const startEngine = () => {
-      if ('requestIdleCallback' in window) {
-        requestIdleCallback(() => initParticles(), { timeout: 1200 });
-      } else {
-        setTimeout(initParticles, 150);
-      }
-    };
+  const init = ({ isReducedMotion = false } = {}) => {
+    destroy();
+    if (isReducedMotion) return;
+    if (!document.querySelector('.hero')) return;
 
-    if (document.readyState === 'complete') {
-      startEngine();
+    controller = new AbortController();
+
+    if ('requestIdleCallback' in window) {
+      idleId = requestIdleCallback(() => {
+        idleId = null;
+        startParticles();
+      }, { timeout: 1200 });
     } else {
-      window.addEventListener('load', startEngine, { once: true });
+      idleId = setTimeout(() => {
+        idleId = null;
+        startParticles();
+      }, 150);
     }
-  }) ();
+  };
+
+  const destroy = () => {
+    if (idleId !== null) {
+      if ('cancelIdleCallback' in window) {
+        cancelIdleCallback(idleId);
+      } else {
+        clearTimeout(idleId);
+      }
+      idleId = null;
+    }
+    if (animId !== null) {
+      cancelAnimationFrame(animId);
+      animId = null;
+    }
+    if (resizeObserver) {
+      resizeObserver.disconnect();
+      resizeObserver = null;
+    }
+    if (heroObserver) {
+      heroObserver.disconnect();
+      heroObserver = null;
+    }
+    if (controller) {
+      controller.abort();
+      controller = null;
+    }
+  };
+
+  if (window.PortfolioMotion) {
+    window.PortfolioMotion.register('heroParticles', { init, destroy });
+  } else if (document.readyState === 'complete') {
+    init();
+  } else {
+    window.addEventListener('load', () => init(), { once: true });
+  }
+})();

@@ -12,7 +12,7 @@ class CaseStudyMetrics extends StatelessComponent {
     return div(classes: 'cs-hero__stripe', [
       div(classes: 'cs-hero__stripe-inner', [
         div(classes: 'cs-stripe-item', [
-          h3(classes: 'cs-stripe-num', [Component.text('100+')]),
+          h3(classes: 'cs-stripe-num', [Component.text('500+')]),
           p(classes: 'cs-stripe-label', [Component.text('Downloaded')]),
         ]),
         div(classes: 'cs-stripe-item', [
