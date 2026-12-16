@@ -1,6 +1,6 @@
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
-import 'package:ramiobaid_portfolio/components/app_button.dart';
+import 'package:ramiobaid_portfolio/components/common/app_button.dart';
 import 'package:ramiobaid_portfolio/constants/assets.dart';
 
 class HeroSection extends StatelessComponent {

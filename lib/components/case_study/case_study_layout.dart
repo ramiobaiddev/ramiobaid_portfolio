@@ -1,6 +1,6 @@
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
-import 'package:ramiobaid_portfolio/components/footer.dart';
+import 'package:ramiobaid_portfolio/components/common/footer.dart';
 import 'package:ramiobaid_portfolio/models/case_study.dart';
 
 /// Reusable layout wrapper / shell for all Case Study pages.

@@ -3,22 +3,23 @@ import 'package:jaspr/jaspr.dart';
 import 'package:ramiobaid_portfolio/models/case_study.dart';
 
 class CaseStudyMetrics extends StatelessComponent {
-  final CaseStudyData data;
+  final List<CaseStudyMetric> metrics;
 
-  const CaseStudyMetrics({required this.data, super.key});
+  const CaseStudyMetrics({required this.metrics, super.key});
 
   @override
   Component build(BuildContext context) {
+    if (metrics.isEmpty) {
+      return Component.empty();
+    }
+
     return div(classes: 'cs-hero__stripe', [
       div(classes: 'cs-hero__stripe-inner', [
-        div(classes: 'cs-stripe-item', [
-          h3(classes: 'cs-stripe-num', [Component.text('500+')]),
-          p(classes: 'cs-stripe-label', [Component.text('Downloaded')]),
-        ]),
-        div(classes: 'cs-stripe-item', [
-          h3(classes: 'cs-stripe-num', [Component.text('5.0 ★')]),
-          p(classes: 'cs-stripe-label', [Component.text('Average Rating')]),
-        ]),
+        for (final metric in metrics)
+          div(classes: 'cs-stripe-item', [
+            h3(classes: 'cs-stripe-num', [Component.text(metric.value)]),
+            p(classes: 'cs-stripe-label', [Component.text(metric.label)]),
+          ]),
       ]),
     ]);
   }

@@ -1,8 +1,8 @@
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
-import 'package:ramiobaid_portfolio/components/app_button.dart';
+import 'package:ramiobaid_portfolio/components/common/app_button.dart';
 import 'package:ramiobaid_portfolio/components/case_study/case_study_eyebrow.dart';
-import 'package:ramiobaid_portfolio/components/section_eyebrow.dart';
+import 'package:ramiobaid_portfolio/components/common/section_eyebrow.dart';
 import 'package:ramiobaid_portfolio/constants/assets.dart';
 import 'package:ramiobaid_portfolio/models/case_study.dart';
 

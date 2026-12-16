@@ -1,6 +1,7 @@
-import 'package:ramiobaid_portfolio/constants/assets.dart';
+import 'package:jaspr/jaspr.dart';
+import 'package:ramiobaid_portfolio/models/case_study.dart';
 
-// Represents a showcased project in the portfolio.
+/// Represents a showcased project card in the portfolio.
 class ProjectItem {
   final String id;
   final String title;
@@ -29,24 +30,18 @@ class ProjectItem {
   });
 }
 
-/// The list of projects displayed in the portfolio.
-const List<ProjectItem> portfolioProjects = [
-  ProjectItem(
-    id: 'movify',
-    title: 'MOVIFY',
-    appIcon: AppAssets.movifyIcon,
-    description: 'A movie & TV discovery app, designed in Figma and built with Flutter.',
-    mobileMockup: AppAssets.movifyProjectCardMobileMockups,
-    desktopMockup: AppAssets.movifyProjectCardDesktopMockups,
-    desktopGradient: 'linear-gradient(270deg, #CCDAFF 0%, #4776EB 40%, #294BA3 60%,#00103A 100%)',
-    mobileGradient: 'linear-gradient(180deg, #CCDAFF 0%, #4776EB 40%, #294BA3 60%,#00103A 100%)',
-    techStack: [
-      AppAssets.figma,
-      AppAssets.flutter,
-      AppAssets.dart,
-      AppAssets.firebase,
-    ],
-    caseStudyUrl: '/case-study/movify',
-    googlePlayUrl: 'https://play.google.com/store/apps/details?id=com.rami.movify',
-  ),
-];
+/// Bundles a portfolio project card with its optional case study data,
+/// project-specific technical sections slot, and optional full-page override.
+class ProjectEntry {
+  final ProjectItem item;
+  final CaseStudyData? caseStudy;
+  final List<Component> Function()? technicalSectionsBuilder;
+  final Component Function(CaseStudyData data)? caseStudyBuilder;
+
+  const ProjectEntry({
+    required this.item,
+    this.caseStudy,
+    this.technicalSectionsBuilder,
+    this.caseStudyBuilder,
+  });
+}

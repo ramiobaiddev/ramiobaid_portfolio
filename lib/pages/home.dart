@@ -1,11 +1,11 @@
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
-import 'package:ramiobaid_portfolio/components/about_me.dart';
-import 'package:ramiobaid_portfolio/components/footer.dart';
-import 'package:ramiobaid_portfolio/components/header.dart';
-import 'package:ramiobaid_portfolio/components/hero.dart';
-import 'package:ramiobaid_portfolio/components/lets_ship_it.dart';
-import 'package:ramiobaid_portfolio/components/projects.dart';
+import 'package:ramiobaid_portfolio/components/home/about_me.dart';
+import 'package:ramiobaid_portfolio/components/common/footer.dart';
+import 'package:ramiobaid_portfolio/components/common/header.dart';
+import 'package:ramiobaid_portfolio/components/home/hero.dart';
+import 'package:ramiobaid_portfolio/components/home/lets_ship_it.dart';
+import 'package:ramiobaid_portfolio/components/home/projects.dart';
 
 // By using the @client annotation this component will be automatically compiled to javascript and mounted
 // on the client. Therefore:

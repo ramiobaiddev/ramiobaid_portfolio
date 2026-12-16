@@ -1,8 +1,8 @@
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
-import 'package:ramiobaid_portfolio/components/project_card.dart';
-import 'package:ramiobaid_portfolio/components/section_eyebrow.dart';
-import 'package:ramiobaid_portfolio/models/project_model.dart';
+import 'package:ramiobaid_portfolio/components/home/project_card.dart';
+import 'package:ramiobaid_portfolio/components/common/section_eyebrow.dart';
+import 'package:ramiobaid_portfolio/projects/projects_registry.dart';
 
 /// The Projects showcase section.
 class ProjectsSection extends StatelessComponent {

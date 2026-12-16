@@ -4,6 +4,7 @@ import 'package:jaspr_router/jaspr_router.dart';
 
 import 'pages/case_study_page.dart';
 import 'pages/home.dart';
+import 'projects/projects_registry.dart';
 
 // The main component of your application.
 //
@@ -25,11 +26,13 @@ class App extends StatelessComponent {
             title: 'Rami Obaid — Mobile Developer',
             builder: (context, state) => const Home(),
           ),
-          Route(
-            path: '/case-study/movify',
-            title: 'Movify Case Study — Rami Obaid',
-            builder: (context, state) => const CaseStudyPage(id: 'movify'),
-          ),
+          for (final entry in portfolioRegistry)
+            if (entry.caseStudy != null)
+              Route(
+                path: entry.item.caseStudyUrl ?? '/case-study/${entry.item.id}',
+                title: '${entry.caseStudy!.appTitle} Case Study — Rami Obaid',
+                builder: (context, state) => CaseStudyPage(id: entry.item.id),
+              ),
         ],
       ),
     ]);
