@@ -64,8 +64,8 @@ class LetsShipIt extends StatelessComponent {
         // Let's Talk CTA button
         AppButton(
           label: "LET'S TALK",
-          href: PersonalData.email,
-          icon: AppAssets.mailIcon,
+          href: PersonalData.whatsappContact,
+          icon: AppAssets.whatsapp,
           variant: ButtonVariant.contact,
         ),
       ]),

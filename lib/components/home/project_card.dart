@@ -67,7 +67,7 @@ class ProjectCard extends StatelessComponent {
                 label: 'CASE STUDY',
                 href: project.caseStudyUrl!,
                 variant: ButtonVariant.contact,
-                icon: AppAssets.arrowForward,
+                icon: AppAssets.externalLink,
               ),
             if (project.googlePlayUrl != null)
               AppButton(

@@ -15,7 +15,7 @@ class CaseStudyProblem extends StatelessComponent {
       div(classes: 'cs-problem__inner', [
         div(classes: 'cs-problem__title-col', [
           CaseStudyEyebrow(color: EyebrowColor.blue, text: data.eyebrow),
-          h2(classes: 'text-role-title  cs-problem__heading', [
+          h2(classes: 'text-large-title  cs-problem__heading', [
             Component.text(data.title),
           ]),
         ]),

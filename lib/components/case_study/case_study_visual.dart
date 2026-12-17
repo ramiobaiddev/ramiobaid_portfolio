@@ -11,44 +11,42 @@ class CaseStudyVisual extends StatelessComponent {
 
   @override
   Component build(BuildContext context) {
+    final featuredScreens = data.showcaseScreens.take(3).toList();
+
     return section(classes: 'cs-visual', [
       div(classes: 'cs-visual__inner', [
-        // Top Spotlight row
         div(classes: 'cs-visual__spotlight', [
-          // div(classes: 'cs-visual__spotlight-mockup', [
-          //   img(
-          //     classes: 'cs-visual__spotlight-img',
-          //     src: data.spotlightMockup,
-          //     alt: 'Spotlight UI Mockup',
-          //   ),
-          // ]),
+          // Left: Narrative + Redesigned Palette DNA
           div(classes: 'cs-visual__spotlight-text', [
             CaseStudyEyebrow(color: EyebrowColor.white, text: data.eyebrow),
-            h2(classes: 'text-h1 cs-visual__heading', [
+            h2(classes: 'text-h2 cs-visual__heading', [
               Component.text(data.title),
             ]),
             p(classes: 'text-body-lg cs-visual__desc', [
               Component.text(data.description),
             ]),
           ]),
-        ]),
 
-        // Bottom Screen Showcase Grid
-        if (data.showcaseScreens.isNotEmpty)
-          div(classes: 'cs-visual__showcase-grid', [
-            for (final screen in data.showcaseScreens)
-              div(classes: 'cs-visual-screen-card', [
-                img(
-                  classes: 'cs-visual-screen-img',
-                  src: screen,
-                  alt: 'UI Showcase Screen',
-                  attributes: {
-                    'loading': 'lazy',
-                    'decoding': 'async',
-                  },
+          // Right: 3-Screen Staggered Spotlight Stage
+          if (featuredScreens.isNotEmpty)
+            div(classes: 'cs-visual__stage', [
+              for (var i = 0; i < featuredScreens.length; i++)
+                div(
+                  classes: i == 1 ? 'cs-visual__stage-slot cs-visual__stage-slot--center' : 'cs-visual__stage-slot',
+                  [
+                    img(
+                      classes: 'cs-visual-screen-img',
+                      src: featuredScreens[i],
+                      alt: 'UI Transformation Screen ${i + 1}',
+                      attributes: {
+                        'loading': 'lazy',
+                        'decoding': 'async',
+                      },
+                    ),
+                  ],
                 ),
-              ]),
-          ]),
+            ]),
+        ]),
       ]),
     ]);
   }

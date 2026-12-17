@@ -21,15 +21,17 @@ class CaseStudyOffline extends StatelessComponent {
           // Left: Single Mockup Phone + Caption
           div(classes: 'cs-offline__mockup-col', [
             if (data.mockups.isNotEmpty)
-              img(
-                classes: 'cs-offline__phone-img',
-                src: data.mockups.first,
-                alt: 'Favorites Screen Mockup',
-                attributes: {
-                  'loading': 'lazy',
-                  'decoding': 'async',
-                },
-              ),
+              div(classes: 'cs-offline__phone-frame', [
+                img(
+                  classes: 'cs-offline__phone-img',
+                  src: data.mockups.first,
+                  alt: 'Favorites Screen Mockup',
+                  attributes: {
+                    'loading': 'lazy',
+                    'decoding': 'async',
+                  },
+                ),
+              ]),
             p(classes: 'cs-offline__phone-label', [
               Component.text(data.mockupLabel),
             ]),

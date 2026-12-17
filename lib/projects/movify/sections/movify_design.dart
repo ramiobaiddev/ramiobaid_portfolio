@@ -15,12 +15,9 @@ const CaseStudyWireframesData movifyWireframes = CaseStudyWireframesData(
   description:
       'Before thinking about colors, imagery, or animations, I focused on hierarchy and navigation. The wireframes helped me test how the main pieces of the experience should fit together.',
   wireframes: [
+    MovifyAssets.wfCollection,
     MovifyAssets.wfHome,
     MovifyAssets.wfDetails,
-    MovifyAssets.wfCollection,
-    MovifyAssets.wfGenre,
-    MovifyAssets.wfSeason,
-    MovifyAssets.wfFavorite,
   ],
 );
 
@@ -31,12 +28,9 @@ const CaseStudyVisualData movifyVisual = CaseStudyVisualData(
       'I wanted the interface to feel cinematic without sacrificing clarity. Strong imagery creates visual interest, while consistent spacing, typography, cards, and navigation keep the experience easy to understand.',
   spotlightMockup: MovifyAssets.screenHome,
   showcaseScreens: [
+    MovifyAssets.screenCollection,
     MovifyAssets.screenHome,
     MovifyAssets.screenDetails,
-    MovifyAssets.screenCollection,
-    MovifyAssets.screenGenre,
-    MovifyAssets.screenSeason,
-    MovifyAssets.screenFavorites,
   ],
 );
 
@@ -46,29 +40,42 @@ const CaseStudyGalleryData movifyGallery = CaseStudyGalleryData(
   accentTitle: 'THE APP.',
   categories: [
     GalleryCategory(
-      title: 'DISCOVERY & EXPLORATION',
+      title: 'DISCOVERY & REMINDERS',
       screenshots: [
         MovifyAssets.screenHome,
-        MovifyAssets.screenDiscover,
-        MovifyAssets.screenSearch,
-        MovifyAssets.screenGenre,
+        MovifyAssets.screenComingUp,
+        MovifyAssets.screenForYou,
+        MovifyAssets.screenDiscoverTop,
       ],
     ),
     GalleryCategory(
-      title: 'DETAILS & SEASONS',
+      title: 'SEARCH & FILTERING',
+      screenshots: [
+        MovifyAssets.screenSearch,
+        MovifyAssets.screenSearchPerson,
+        MovifyAssets.screenSearchKeyword,
+        MovifyAssets.screenAdvancedFilter,
+      ],
+    ),
+    GalleryCategory(
+      title: 'DETAILS, SEASONS & EPISODES',
       screenshots: [
         MovifyAssets.screenDetails,
-        MovifyAssets.screenSeason,
-        MovifyAssets.screenEpisode,
-        MovifyAssets.screenFilter,
+        MovifyAssets.screenSeriesDetailsTop,
+        MovifyAssets.screenSeasons,
+        MovifyAssets.screenSeasonView,
+        MovifyAssets.screenSeasonBottom,
+        MovifyAssets.screenSeriesDetailsBottom,
+        MovifyAssets.screenSeasonBottomSheet,
+        MovifyAssets.screenEpisodeBottomSheet,
       ],
     ),
     GalleryCategory(
-      title: 'COLLECTIONS & USER PROFILE',
+      title: 'COLLECTIONS, HISTORY & PROFILE',
       screenshots: [
+        MovifyAssets.screenDiscover,
         MovifyAssets.screenCollection,
-        MovifyAssets.tabRecommended,
-        MovifyAssets.screenFavorites,
+        MovifyAssets.screenHistory,
         MovifyAssets.screenProfile,
       ],
     ),

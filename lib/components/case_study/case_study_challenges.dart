@@ -13,21 +13,31 @@ class CaseStudyChallenges extends StatelessComponent {
   Component build(BuildContext context) {
     return section(classes: 'cs-challenges', [
       div(classes: 'cs-challenges__inner', [
-        CaseStudyEyebrow(color: EyebrowColor.blue, text: data.eyebrow),
-        h2(classes: 'text-role-title cs-challenges__heading', [
-          Component.text(data.title),
+        div(classes: 'cs-challenges__intro', [
+          CaseStudyEyebrow(color: EyebrowColor.blue, text: data.eyebrow),
+          h2(classes: 'text-h2 cs-challenges__heading', [
+            Component.text(data.title),
+          ]),
+          p(classes: 'text-body-lg cs-challenges__desc', [
+            Component.text(data.description),
+          ]),
         ]),
-        p(classes: 'text-body-lg cs-challenges__desc', [
-          Component.text(data.description),
-        ]),
-
-        div(classes: 'cs-challenges__grid', [
+        div(classes: 'cs-challenges__list', [
           for (final card in data.cards)
-            div(classes: 'cs-challenge-card', [
-              div(classes: 'cs-challenge-card__bar', []),
-              h3(classes: 'cs-challenge-metric', [Component.text(card.metric)]),
-              h4(classes: 'cs-challenge-label', [Component.text(card.label)]),
-              p(classes: 'cs-challenge-desc', [Component.text(card.description)]),
+            article(classes: 'cs-challenge-row', [
+              div(classes: 'cs-challenge-row__metric-col', [
+                span(classes: 'cs-challenge-metric', [
+                  Component.text(card.metric),
+                ]),
+              ]),
+              div(classes: 'cs-challenge-row__body', [
+                h3(classes: 'cs-challenge-label', [
+                  Component.text(card.label),
+                ]),
+                p(classes: 'cs-challenge-desc', [
+                  Component.text(card.description),
+                ]),
+              ]),
             ]),
         ]),
       ]),

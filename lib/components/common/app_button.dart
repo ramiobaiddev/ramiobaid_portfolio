@@ -48,8 +48,8 @@ class AppButton extends StatelessComponent {
         ? span([
             img(
               src: icon!,
-              width: 24,
-              height: 24,
+              width: 20,
+              height: 20,
               alt: '',
             ),
           ])

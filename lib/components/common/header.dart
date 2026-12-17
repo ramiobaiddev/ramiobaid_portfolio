@@ -2,6 +2,7 @@ import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 import 'package:ramiobaid_portfolio/components/common/app_button.dart';
 import 'package:ramiobaid_portfolio/constants/assets.dart';
+import 'package:ramiobaid_portfolio/constants/personal_data.dart';
 
 class Header extends StatelessComponent {
   const Header({super.key});
@@ -20,9 +21,9 @@ class Header extends StatelessComponent {
       ]),
       AppButton(
         label: "Let's Talk ",
-        href: "mailto:ramiobaid545421@gmail.com",
+        href: PersonalData.whatsappContact,
         variant: ButtonVariant.contact,
-        icon: AppAssets.mailIcon,
+        icon: AppAssets.whatsapp,
       ),
       details(classes: 'mobile-menu', [
         summary(
@@ -49,9 +50,9 @@ class Header extends StatelessComponent {
             a(href: '/#contact', [Component.text('Contact')]),
             AppButton(
               label: "Let's Talk ",
-              href: "mailto:ramiobaid545421@gmail.com",
+              href: PersonalData.whatsappContact,
               variant: ButtonVariant.contact,
-              icon: AppAssets.outlineMailIcon,
+              icon: AppAssets.whatsapp,
             ),
           ],
         ),

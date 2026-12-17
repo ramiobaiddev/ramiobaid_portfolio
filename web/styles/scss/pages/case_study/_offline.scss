@@ -39,13 +39,22 @@
   align-items: center;
 }
 
+.cs-offline__phone-frame {
+  width: 100%;
+  max-width: 292px;
+  padding: 6px;
+  border-radius: 26px;
+  background: #0e1015;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.85);
+}
+
 .cs-offline__phone-img {
   width: 100%;
-  max-width: 280px;
   height: auto;
   object-fit: contain;
   border-radius: 20px;
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.9);
+  display: block;
 }
 
 .cs-offline__phone-label {

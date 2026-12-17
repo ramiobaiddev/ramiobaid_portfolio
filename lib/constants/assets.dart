@@ -4,6 +4,7 @@ class AppAssets {
   // Navigation & Actions
   static const String arrowForward = 'assets/icons/arrow-forward-icon.svg';
   static const String arrowBack = 'assets/icons/arrow_back-icon.svg';
+  static const String externalLink = 'assets/icons/external-icon.svg';
   static const String downloadIcon = 'assets/icons/download-icon.svg';
   static const String mailIcon = 'assets/icons/mail-icon.svg';
   static const String optionsIcon = 'assets/icons/options-icon.svg';
@@ -17,6 +18,7 @@ class AppAssets {
   static const String linkedin = 'assets/icons/linkedin-icon.svg';
   static const String facebook = 'assets/icons/facebook-icon.svg';
   static const String instagram = 'assets/icons/instagram-icon.svg';
+  static const String whatsapp = 'assets/icons/whatsapp-icon.svg';
 
   // Tech Stack
   static const String flutter = 'assets/icons/flutter-icon.svg';
@@ -29,7 +31,7 @@ class AppAssets {
 
   // Portfolio & Showcase Images
   static const String portrait = '/assets/general/hero_section_image.avif';
-  static const String aboutSectionImage = 'assets/general/avatar_new.jpg';
+  static const String aboutSectionImage = 'assets/general/avatar_new.png';
   static const String ogPreview = 'assets/general/og_preview.png';
   static const String paperAirplane = 'assets/icons/paper-plane.svg';
 }

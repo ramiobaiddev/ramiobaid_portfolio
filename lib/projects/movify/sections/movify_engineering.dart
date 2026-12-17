@@ -77,5 +77,5 @@ const CaseStudyOfflineData movifyOffline = CaseStudyOfflineData(
   mockups: [
     MovifyAssets.screenFavorites,
   ],
-  mockupLabel: 'FAVORITES / MOVIFY',
+  mockupLabel: 'REMINDERS & WATCHLIST / MOVIFY',
 );

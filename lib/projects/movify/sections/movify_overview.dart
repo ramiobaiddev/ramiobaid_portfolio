@@ -50,6 +50,11 @@ const CaseStudyVisionData movifyVision = CaseStudyVisionData(
       title: 'Instant Offline Access',
       description: 'Your watchlist and bookmarked favorites always available offline.',
     ),
+    VisionPillar(
+      badge: 'UPDATES',
+      title: 'Reminders & Notifications',
+      description: 'Smart release alerts and episode reminders so you always get the latest updates.',
+    ),
   ],
 );
 

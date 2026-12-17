@@ -90,6 +90,13 @@ class Footer extends StatelessComponent {
                 attributes: {'aria-label': 'GitHub Profile', 'rel': 'noopener noreferrer'},
                 [img(src: AppAssets.github, alt: '', width: 24, height: 24)],
               ),
+              a(
+                href: PersonalData.whatsapp,
+                target: Target.blank,
+                classes: 'footer-social-link',
+                attributes: {'aria-label': 'WhatsApp', 'rel': 'noopener noreferrer'},
+                [img(src: AppAssets.whatsapp, alt: '', width: 24, height: 24)],
+              ),
             ]),
           ]),
 
