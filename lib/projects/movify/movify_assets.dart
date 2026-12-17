@@ -12,6 +12,8 @@ class MovifyAssets {
   static const String wfHome = 'assets/movify/wireframes/home-wireframe-v2.avif';
   static const String wfDetails = 'assets/movify/wireframes/details-view-wireframe-v2.avif';
   static const String wfCollection = 'assets/movify/wireframes/collection-view-wireframe-v2.avif';
+  static const String wfFavorites = 'assets/movify/wireframes/favorites-wireframe-v2.avif';
+  static const String wfSearchFilter = 'assets/movify/wireframes/search-filter-wireframe-v2.avif';
 
   // Screenshots (Redesigned App)
   static const String screenHome = 'assets/movify/screenshots/home_two-1.avif';

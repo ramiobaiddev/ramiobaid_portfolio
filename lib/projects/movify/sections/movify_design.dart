@@ -16,8 +16,10 @@ const CaseStudyWireframesData movifyWireframes = CaseStudyWireframesData(
       'Before thinking about colors, imagery, or animations, I focused on hierarchy and navigation. The wireframes helped me test how the main pieces of the experience should fit together.',
   wireframes: [
     MovifyAssets.wfCollection,
+    MovifyAssets.wfSearchFilter,
     MovifyAssets.wfHome,
     MovifyAssets.wfDetails,
+    MovifyAssets.wfFavorites,
   ],
 );
 
@@ -29,8 +31,10 @@ const CaseStudyVisualData movifyVisual = CaseStudyVisualData(
   spotlightMockup: MovifyAssets.screenHome,
   showcaseScreens: [
     MovifyAssets.screenCollection,
+    MovifyAssets.screenSearch,
     MovifyAssets.screenHome,
     MovifyAssets.screenDetails,
+    MovifyAssets.screenFavorites,
   ],
 );
 

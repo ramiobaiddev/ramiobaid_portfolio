@@ -91,16 +91,15 @@ void main() {
           content:
               '{"@context":"https://schema.org","@type":"Person","name":"Rami Obaid","jobTitle":"Mobile Developer","url":"${PersonalData.siteUrl}","image":"${PersonalData.siteUrl}/assets/general/og_preview.png","sameAs":["${PersonalData.github}","${PersonalData.linkedin}","${PersonalData.instagram}","${PersonalData.facebook}"]}',
         ),
-        // Fonts & Stylesheets (Consolidated production font loading + bundle)
-        link(rel: 'preconnect', href: 'https://fonts.googleapis.com'),
+        // Self-hosted font preload & stylesheets
         link(
-          rel: 'preconnect',
-          href: 'https://fonts.gstatic.com',
-          attributes: {'crossorigin': ''},
-        ),
-        link(
-          rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap',
+          rel: 'preload',
+          href: '/assets/fonts/montserrat-latin.woff2',
+          attributes: {
+            'as': 'font',
+            'type': 'font/woff2',
+            'crossorigin': '',
+          },
         ),
         link(rel: 'stylesheet', href: '/styles/bundle.css'),
         link(rel: 'stylesheet', href: '/styles/motion.css'),
