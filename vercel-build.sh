@@ -22,7 +22,7 @@ npx --yes sass web/styles/scss/main.scss:web/styles/bundle.css --style=compresse
 # 3. Install dependencies and Jaspr CLI
 echo ">>> [3/4] Fetching dependencies & installing Jaspr CLI..."
 dart pub get
-dart pub global activate jaspr_cli
+dart pub global activate jaspr_cli "^0.24.0-beta.3"
 
 # 4. Build Static Site
 echo ">>> [4/4] Building Jaspr static site..."
